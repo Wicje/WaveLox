@@ -1,56 +1,817 @@
-<!-- index.html (Home Page) -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wavelox - Home</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wavelox — Cinematography</title>
+
+  <!-- AOS for subtler scroll entrances (kept lightweight) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* -------------------------
+     THEME / VARIABLES
+     ------------------------- */
+    :root {
+      --bg: #060607;
+      --panel: #0f0f11;
+      --muted: #9b8fa0;
+      --accent-1: #ff6fa8;
+      /* pink */
+      --accent-2: #39f0ff;
+      /* cyan */
+      --white: #f6f7f8;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-2: rgba(255, 255, 255, 0.02);
+      --radius: 22px;
+    }
+
+    /* Base reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      line-height: 1.3;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto
+    }
+
+    /* -------------------------
+     NAVBAR (curved glass, centered)
+     ------------------------- */
+    .nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1040px, 94%);
+      z-index: 1200;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(12, 12, 12, 0.65), rgba(6, 6, 6, 0.45));
+      padding: 12px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+      backdrop-filter: blur(8px) saturate(.9);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: .6px;
+      color: var(--accent-1);
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      align-items: center
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      opacity: .9;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: all .18s
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 111, 168, 0.06)
+    }
+
+    /* -------------------------
+     HERO (cinematic)
+     ------------------------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg img {
+      width: 110%;
+      height: 110%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      filter: contrast(1.05) saturate(1.05) brightness(.62);
+      transition: transform 1.8s ease;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .15), rgba(0, 0, 0, .55));
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      padding: 72px 22px;
+    }
+
+    .hero-title {
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--white);
+      font-size: clamp(38px, 7.6vw, 96px);
+      line-height: .92;
+      margin-bottom: 12px;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, .6);
+      /* glow */
+    }
+
+    .hero-title .glow {
+      color: var(--accent-1);
+      text-shadow:
+        0 2px 8px rgba(255, 111, 168, 0.14),
+        0 8px 40px rgba(57, 240, 255, 0.04);
+    }
+
+    .hero-sub {
+      color: rgba(246, 247, 248, .88);
+      font-size: clamp(14px, 1.6vw, 20px);
+      margin-bottom: 20px
+    }
+
+    .cta {
+      display: inline-grid;
+      place-items: center;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #071017;
+      box-shadow: 0 12px 40px rgba(57, 240, 255, 0.06), 0 8px 30px rgba(255, 111, 168, 0.06);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+    }
+
+    /* subtle subtitle micro-anim */
+    [data-aos] {
+      will-change: transform, opacity
+    }
+
+    /* -------------------------
+     GALLERY �� fall-in stagger + random toss
+     ------------------------- */
+    .gallery {
+      padding: 72px 24px 36px;
+      background: linear-gradient(180deg, #070708, #0b0b0c);
+    }
+
+    .gallery .title {
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(22px, 3.8vw, 36px);
+      color: var(--white);
+      margin-bottom: 18px
+    }
+
+    .gallery-grid {
+      width: min(1200px, 94%);
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      perspective: 1200px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0e0e10, #0b0b0b);
+      transform-origin: center bottom;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .6);
+      opacity: 0;
+      transform: translateY(-40px) rotateX(6deg) rotate(var(--rot, 0deg)) scale(.98);
+      transition: transform .9s cubic-bezier(.16, 1, .3, 1), opacity .6s ease, box-shadow .28s ease;
+    }
+
+    .gallery-item.in {
+      opacity: 1;
+      transform: translateY(0) rotateX(0) rotate(0deg) scale(1);
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.03) rotate(0);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, .65), 0 6px 40px rgba(57, 240, 255, .06);
+      filter: brightness(1.02) saturate(1.06)
+    }
+
+    /* tiny glow on hover */
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 60px rgba(255, 111, 168, 0.03);
+      transition: box-shadow .25s;
+    }
+
+    /* -------------------------
+     PRICING — blurred gallery behind, reveal after gallery viewed
+     ------------------------- */
+    .pricing {
+      position: relative;
+      padding: 120px 20px;
+      isolation: isolate;
+      overflow: hidden;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .9s cubic-bezier(.2, .9, .2, 1), transform .9s cubic-bezier(.2, .9, .2, 1);
+    }
+
+    .pricing.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .pricing-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .pricing-bg .grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      opacity: .22;
+      transform: scale(1.03);
+      filter: blur(2px) brightness(.6);
+    }
+
+    .pricing-bg img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pricing-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 94%);
+      margin: 0 auto
+    }
+
+    .pricing-title {
+      text-align: center;
+      color: var(--white);
+      font-weight: 900;
+      font-size: clamp(26px, 4vw, 40px);
+      margin-bottom: 28px
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+      border-radius: 18px;
+      padding: 28px;
+      color: var(--white);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .55);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transform-origin: center;
+      transition: transform .24s ease, box-shadow .24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, .6)
+    }
+
+    .card .tag {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--accent-1);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 6px 0 8px;
+      font-size: 18px
+    }
+
+    .price {
+      font-weight: 900;
+      font-size: 34px;
+      color: var(--accent-1);
+      overflow: hidden;
+      position: relative;
+      height: 46px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* price reveal: using inner span that slides from bottom */
+    .price .num {
+      display: inline-block;
+      transform: translateY(100%);
+      transition: transform .48s cubic-bezier(.2, .9, .2, 1);
+    }
+
+    .card:hover .price .num {
+      transform: translateY(0)
+    }
+
+    .card ul {
+      margin: 14px 0 18px;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: rgba(255, 255, 255, .86)
+    }
+
+    .card .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #071017;
+      box-shadow: 0 12px 30px rgba(57, 240, 255, .04);
+    }
+
+    /* -------------------------
+     CONTACT / FAQ
+     ------------------------- */
+    .contact {
+      padding: 64px 20px;
+      display: flex;
+      justify-content: center
+    }
+
+    .contact-form {
+      width: 420px;
+      display: grid;
+      gap: 12px
+    }
+
+    .input,
+    textarea {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, .03);
+      padding: 12px;
+      border-radius: 10px;
+      color: var(--white)
+    }
+
+    .input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: rgba(255, 111, 168, .8);
+      box-shadow: 0 8px 30px rgba(255, 111, 168, .06)
+    }
+
+    .faq {
+      padding: 64px 20px;
+      width: min(1000px, 94%);
+      margin: 0 auto
+    }
+
+    .faq-item {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px
+    }
+
+    .faq-q {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .faq-a {
+      padding: 0 16px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .36s ease, padding .36s ease;
+      color: rgba(255, 255, 255, .9)
+    }
+
+    .faq-item.open .faq-a {
+      padding: 14px 16px;
+      max-height: 220px
+    }
+
+    /* -------------------------
+     FOOTER — giant hero footer
+     ------------------------- */
+    .footer {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #030304;
+      color: var(--white);
+      position: relative;
+      padding: 40px 20px;
+    }
+
+    .footer-inner {
+      width: min(1200px, 96%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-socials {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .footer-socials a {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 111, 168, .06);
+      color: var(--accent-1);
+      transition: transform .16s, background .16s
+    }
+
+    .footer-socials a:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 111, 168, .12)
+    }
+
+    .footer-brand {
+      font-weight: 900;
+      font-size: clamp(64px, 12vw, 140px);
+      line-height: .86;
+      text-align: center;
+      color: var(--white);
+      letter-spacing: -2px;
+    }
+
+    .footer-sub {
+      text-align: center;
+      opacity: .85;
+      margin-top: 8px;
+      font-size: 16px
+    }
+
+    /* small screens */
+    @media (max-width:960px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-bg .grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+      }
+
+      .nav-wrap {
+        width: 94%
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 8px
+      }
+
+      .footer-socials {
+        flex-direction: row;
+        gap: 10px;
+        order: 2
+      }
+
+      .footer-brand {
+        font-size: clamp(48px, 10vw, 94px)
+      }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <header class="header">
-    <nav class="nav">
-      <div class="logo">
-        <img src="assets/images/logo.png" alt="Wavelox Logo">
-      </div>
+
+  <!-- NAV -->
+  <header class="nav-wrap" role="banner">
+    <div class="nav container" style="display:flex;align-items:center;justify-content:space-between">
+      <div class="brand">Wavelox</div>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
-    </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-background">
-        <!-- Placeholder for video or image -->
-        <img src="assets/images/hero.jpg" alt="Hero Background">
-      </div>
-      <div class="hero-content">
-        <h1 class="hero-headline">Wavelox</h1>
-        <p class="hero-subtitle">Cinematography redefined in 4K and beyond</p>
-        <a href="contact.html" class="cta-button">Book a Shoot</a>
-      </div>
-    </section>
-  </main>
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <!-- swap this with a 4K video poster or WebM for higher immersion -->
+      <img src="assets/images/hero.jpg" alt="Wavelox hero" />
+    </div>
+    <div class="hero-overlay"></div>
 
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="social-icons">
-        <a href="#"><img src="assets/images/youtube-icon.png" alt="YouTube"></a>
-        <a href="#"><img src="assets/images/instagram-icon.png" alt="Instagram"></a>
-        <a href="#"><img src="assets/images/tiktok-icon.png" alt="TikTok"></a>
+    <div class="hero-inner" data-aos="fade-up">
+      <h1 class="hero-title">Wavelox <span class="glow">Cinematography</span></h1>
+      <p class="hero-sub">Cinematography redefined in 4K — cinematic storytelling, premium production.</p>
+      <a class="cta" href="#contact">Book a Shoot</a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery">
+    <div class="title">Featured Work</div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- placeholders: replace with your actual image paths -->
+      <div class="gallery-item" data-src="assets/images/gallery1.jpg" style="--rot: -3deg"><img
+          src="assets/images/gallery1.jpg" alt=""></div>
+      <div class="gallery-item" data-src="assets/images/gallery2.jpg" style="--rot: 4deg"><img
+          src="assets/images/gallery2.jpg" alt=""></div>
+      <div class="gallery-item" data-src="assets/images/gallery3.jpg" style="--rot: -5deg"><img
+          src="assets/images/gallery3.jpg" alt=""></div>
+      <div class="gallery-item" data-src="assets/images/gallery4.jpg" style="--rot: 2deg"><img
+          src="assets/images/gallery4.jpg" alt=""></div>
+      <div class="gallery-item" data-src="assets/images/gallery5.jpg" style="--rot: -2deg"><img
+          src="assets/images/gallery5.jpg" alt=""></div>
+      <div class="gallery-item" data-src="assets/images/gallery6.jpg" style="--rot: 3deg"><img
+          src="assets/images/gallery6.jpg" alt=""></div>
+      <!-- add more as needed -->
+    </div>
+  </section>
+
+  <!-- PRICING (hidden until gallery scrolled) -->
+  <section id="pricing" class="pricing" aria-hidden="true">
+    <div class="pricing-bg" aria-hidden="true">
+      <div class="grid">
+        <!-- intentionally repeated/placeholder images; you can swap with project shots -->
+        <img src="assets/images/gallery1.jpg" alt="">
+        <img src="assets/images/gallery2.jpg" alt="">
+        <img src="assets/images/gallery3.jpg" alt="">
+        <img src="assets/images/gallery4.jpg" alt="">
+        <img src="assets/images/gallery5.jpg" alt="">
+        <img src="assets/images/gallery6.jpg" alt="">
       </div>
-      <h2 class="footer-brand">Wavelox</h2>
+    </div>
+
+    <div class="pricing-inner" data-aos="fade-up">
+      <div class="pricing-title">Packages & Pricing</div>
+      <div class="cards">
+        <div class="card">
+          <div class="tag">Starter</div>
+          <h3>Basic</h3>
+          <div class="price"><span class="num">$499</span></div>
+          <ul>
+            <li>Short commercial / promo</li>
+            <li>1 shoot day</li>
+            <li>8 final files, color graded</li>
+          </ul>
+          <a class="btn" href="mailto:contact@wavelox.com">Choose Basic</a>
+        </div>
+
+        <div class="card featured">
+          <div class="badge">Most popular</div>
+          <div class="tag">Recommended</div>
+          <h3>Premium</h3>
+          <div class="price"><span class="num">$999</span></div>
+          <ul>
+            <li>Full production day</li>
+            <li>Director & DP</li>
+            <li>24 final files + deliverables</li>
+          </ul>
+          <a class="btn" href="mailto:contact@wavelox.com">Choose Premium</a>
+        </div>
+
+        <div class="card">
+          <div class="tag">Full</div>
+          <h3>Elite</h3>
+          <div class="price"><span class="num">$1999</span></div>
+          <ul>
+            <li>Multi-day production</li>
+            <li>Full crew + VFX options</li>
+            <li>Unlimited selects</li>
+          </ul>
+          <a class="btn" href="mailto:contact@wavelox.com">Choose Elite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <form class="contact-form" method="post" action="mailto:contact@wavelox.com" enctype="text/plain">
+      <input class="input" name="name" placeholder="Your name" required />
+      <input class="input" name="email" type="email" placeholder="Email" required />
+      <textarea class="input" name="message" rows="6" placeholder="Tell us about your project" required></textarea>
+      <button class="cta" type="submit">Send message</button>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq" aria-label="FAQ">
+    <div class="faq-item">
+      <div class="faq-q">What projects do you specialize in?</div>
+      <div class="faq-a">We specialize in branded content, commercials, music videos and long-form narrative projects.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I book a shoot?</div>
+      <div class="faq-a">Use the contact form or email contact@wavelox.com with your brief — we’ll reply with next
+        steps.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER (giant brand, socials left) -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-socials" aria-hidden="false">
+        <a href="#" aria-label="YouTube">
+          <!-- small svg icons -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path
+              d="M23.5 6.5c-.3-1.1-1.1-1.9-2.2-2.2C19.2 4 12 4 12 4s-7.2 0-9.3.3c-1.1.3-1.9 1.1-2.2 2.2C0 8.8 0 12 0 12s0 3.2.5 5.5c.3 1.1 1.1 1.9 2.2 2.2 2.1.3 9.3.3 9.3.3s7.2 0 9.3-.3c1.1-.3 1.9-1.1 2.2-2.2C24 15.2 24 12 24 12s0-3.2-.5-5.5zM9.5 15.5v-7l6 3.5-6 3.5z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path
+              d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.3.5.6.2 1.1.5 1.6 1 .5.5.8 1 1 1.6.2.4.4 1.1.5 2.3.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.3-.2.6-.5 1.1-1 1.6-.5.5-1 .8-1.6 1-.4.2-1.1.4-2.3.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.3-.5-.6-.2-1.1-.5-1.6-1-.5-.5-.8-1-1-1.6-.2-.4-.4-1.1-.5-2.3-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.3.2-.6.5-1.1 1-1.6.5-.5 1-.8 1.6-1 .4-.2 1.1-.4 2.3-.5 1.3-.1 1.7-.1 4.9-.1m0-2.2c-3.3 0-3.7 0-5 .1-1.3.1-2.2.3-3 .7-.8.4-1.5.9-2.2 1.6-.7.7-1.2 1.4-1.6 2.2-.4.8-.6 1.7-.7 3-.1 1.3-.1 1.7-.1 5s0 3.7.1 5c.1 1.3.3 2.2.7 3 .4.8.9 1.5 1.6 2.2.7.7 1.4 1.2 2.2 1.6.8.4 1.7.6 3 .7 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.3-.1 2.2-.3 3-.7.8-.4 1.5-.9 2.2-1.6.7-.7 1.2-1.4 1.6-2.2.4-.8.6-1.7.7-3 .1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.3-.3-2.2-.7-3-.4-.8-.9-1.5-1.6-2.2-.7-.7-1.4-1.2-2.2-1.6-.8-.4-1.7-.6-3-.7-1.3-.1-1.7-.1-5-.1zM12 9.8c-1.2 0-2.2 1-2.2 2.2S10.8 14.2 12 14.2 14.2 13.2 14.2 12 13.2 9.8 12 9.8z" />
+          </svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path
+              d="M12.5 0c-.2 0-.5 0-.7.1-1 .2-1.9.7-2.6 1.4-.7.7-1.2 1.6-1.4 2.6-.2 1-.2 2.1 0 3.2-.7-.3-1.4-.5-2.2-.5-1.6 0-3.1.6-4.2 1.7-1.1 1.1-1.7 2.6-1.7 4.2 0 1.3.4 2.5 1.1 3.5-.2 1.3.1 2.7.9 3.8.8 1.1 2 1.8 3.3 2 1.1.2 2.2.1 3.2-.3.7.5 1.5.9 2.3 1.1 1.6.4 3.3-.1 4.5-1.3 1.2-1.2 1.8-2.8 1.8-4.5 0-1.1-.3-2.2-.8-3.1.8-.2 1.5-.6 2.1-1.2.9-.9 1.4-2 1.4-3.3v-6.8c0-1.1-.4-2.2-1.1-3-.7-.8-1.7-1.3-2.8-1.4h-.8v6.7c0 1.3-.5 2.5-1.4 3.4-.9.9-2.1 1.4-3.4 1.4-.7 0-1.4-.2-2-.5-.2-1.2-.1-2.5.3-3.7.5-1.5 1.5-2.7 2.9-3.4 1.4-.7 3-.8 4.5-.3.3.1.6.3.8.5v-1.6z" />
+          </svg></a>
+      </div>
+
+      <div style="text-align:center">
+        <div class="footer-brand">Wavelox</div>
+        <div class="footer-sub">Cinematic production & directing — craft that moves audiences</div>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    /*
+      Script responsibilities:
+        - AOS initialization
+        - gallery "fall in" stagger with a small random rotation (feels tactile)
+        - IntersectionObserver: reveal pricing only when gallery is almost fully seen
+        - price reveal on hover handled through CSS transform of .num
+        - simple accessibility/respect for reduced motion
+    */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // init AOS for subtle entrances
+      if (window.AOS) AOS.init({duration: 900, easing: 'ease-out-cubic', once: true});
+
+      // 1) Gallery fall-in (staggered + small random rotations)
+      const grid = document.getElementById('galleryGrid');
+      if (grid) {
+        const items = Array.from(grid.querySelectorAll('.gallery-item'));
+        // set small randomized rotation CSS var if not set
+        items.forEach((it) => {
+          const r = it.style.getPropertyValue('--rot') || ((Math.random() - 0.5) * 6) + 'deg';
+          it.style.setProperty('--rot', r);
+        });
+
+        const galleryObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              // stagger add class .in
+              items.forEach((img, i) => {
+                setTimeout(() => img.classList.add('in'), i * 90);
+              });
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {threshold: 0.18});
+        galleryObserver.observe(grid);
+      }
+
+      // 2) Pricing reveal AFTER gallery is mostly viewed
+      // Use a second observer watching the gallery section; when gallery's bottom is near the viewport bottom,
+      // reveal pricing. We use intersection ratio to be forgiving but intentional.
+      const gallerySection = document.getElementById('gallery');
+      const pricingSection = document.getElementById('pricing');
+
+      if (gallerySection && pricingSection) {
+        const priceObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(e => {
+            // when gallery is nearly fully within viewport (intersectionRatio close to 1),
+            // reveal pricing. threshold tuned to 0.9 but fallback if not hitting exact ratio.
+            if (e.isIntersecting && e.intersectionRatio > 0.85) {
+              pricingSection.classList.add('visible');
+              pricingSection.setAttribute('aria-hidden', 'false');
+              obs.unobserve(e.target);
+            }
+          });
+        }, {threshold: [0.25, 0.5, 0.75, 0.85, 0.95]});
+        priceObserver.observe(gallerySection);
+      }
+
+      // 3) FAQ toggles
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.querySelector('.faq-q').addEventListener('click', () => {
+          item.classList.toggle('open');
+        });
+      });
+
+      // 4) gentle parallax on hero background for cinematic depth (respect reduced motion)
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const hb = document.querySelector('.hero-bg img');
+        window.addEventListener('scroll', () => {
+          const s = window.scrollY;
+          // small subtle move
+          if (hb) hb.style.transform = `translateY(${s * 0.08}px) scale(1.04)`;
+        }, {passive: true});
+      }
+
+    });
+  </script>
 </body>
 
 </html>
