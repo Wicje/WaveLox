@@ -1,0 +1,373 @@
+/* styles.css */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  transition: background 0.3s;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, cyan, purple);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+  transform: translateZ(-10px) scale(1.1);
+  /* Parallax base */
+}
+
+.hero-content {
+  z-index: 1;
+}
+
+.hero-headline {
+  font-size: 5rem;
+  text-shadow: 0 0 20px cyan, 0 0 30px purple, 0 0 40px pink;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 10px cyan;
+  }
+
+  100% {
+    text-shadow: 0 0 30px purple;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+}
+
+.cta-button {
+  padding: 1rem 2rem;
+  background: linear-gradient(to right, cyan, purple);
+  border: none;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 10px cyan;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px purple;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 10px cyan;
+  }
+
+  50% {
+    box-shadow: 0 0 20px purple;
+  }
+
+  100% {
+    box-shadow: 0 0 10px cyan;
+  }
+}
+
+/* Gallery Section */
+.gallery {
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.gallery-item {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.gallery-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px cyan;
+}
+
+/* Pricing Section */
+.pricing {
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+.pricing-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('assets/images/gallery1.jpg') center/cover;
+  /* Example, can be dynamic */
+  filter: blur(10px) brightness(0.3);
+  z-index: -1;
+}
+
+.pricing-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.pricing-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.pricing-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pricing-card:hover .price {
+  animation: slide-open 0.5s forwards;
+}
+
+@keyframes slide-open {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Contact Section */
+.contact {
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 400px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid transparent;
+  color: #fff;
+  border-radius: 5px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border: 1px solid cyan;
+  box-shadow: 0 0 10px purple;
+}
+
+/* FAQ Section */
+.faq {
+  padding: 4rem 2rem;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.faq-question {
+  padding: 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  transition: background 0.3s;
+}
+
+.faq-question:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.faq-icon {
+  transition: transform 0.3s;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 0 1rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s, padding 0.3s;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 200px;
+  /* Adjust as needed */
+  padding: 1rem;
+}
+
+/* Footer */
+.footer {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+}
+
+.footer-content {
+  position: relative;
+}
+
+.social-icons {
+  position: absolute;
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.social-icons img {
+  height: 30px;
+  filter: drop-shadow(0 0 5px cyan);
+}
+
+.footer-brand {
+  font-size: 10rem;
+  text-shadow: 0 0 30px purple, 0 0 50px pink;
+  margin: 0;
+}
+
+/* Parallax */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-background {
+    will-change: transform;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pricing-cards {
+    flex-direction: column;
+  }
+
+  .footer-brand {
+    font-size: 5rem;
+  }
+
+  .social-icons {
+    left: 1rem;
+  }
+}
