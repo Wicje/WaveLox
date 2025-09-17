@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --accent-red: #DC2626;
+  --bg: #000;
+  --muted: #111827;
+}
+
+html,body,#__next{height:100%}
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+}
+
+.hero-video { width:100%; height:100%; object-fit:cover; }
+
+/* utility container */
+.container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* fancy shadows */
+.shadow-glow-red { box-shadow: 0 10px 40px rgba(220,38,38,0.12); }
+.shadow-glow-white { box-shadow: 0 10px 40px rgba(255,255,255,0.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0 !important; transition-duration: 0 !important; }
+}
+
