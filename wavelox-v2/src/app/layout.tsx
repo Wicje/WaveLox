@@ -1,11 +1,11 @@
 import './globals.css'
-import Header from '../components/layout/Header/Header'
-import Footer from '../components/layout/Footer/Footer'
-import React from 'react'
+import '../lib/animation.css'
+import Header from '../components/layout/Header'
+import Footer from '../components/layout/Footer'
 
 export const metadata = {
-  title: 'Wavelox — Cinematography',
-  description: 'Cinematic production, directing, and post production'
+  title: 'Wavelox Cinematography',
+  description: 'Immersive movie production & directing experience',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

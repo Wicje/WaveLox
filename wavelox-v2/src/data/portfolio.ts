@@ -1,6 +1,27 @@
-export const portfolio = [
-  { id: 'p1', title: 'Project One', subtitle: 'Short Film', poster: '/images/portfolio/p1.jpg' },
-  { id: 'p2', title: 'Project Two', subtitle: 'Commercial', poster: '/images/portfolio/p2.jpg' },
-  { id: 'p3', title: 'Project Three', subtitle: 'Music Video', poster: '/images/portfolio/p3.jpg' }
+// src/data/portfolio.ts
+const portfolio = [
+  {
+    id: 1,
+    title: "Cinematic Reel",
+    category: "Trailer",
+    thumbnail: "/images/portfolio/trailer1.jpg",
+    videoUrl: "/videos/trailer1.mp4",
+  },
+  {
+    id: 2,
+    title: "Behind the Scenes",
+    category: "BTS",
+    thumbnail: "/images/portfolio/bts1.jpg",
+    videoUrl: "/videos/bts1.mp4",
+  },
+  {
+    id: 3,
+    title: "Feature Film",
+    category: "Movie",
+    thumbnail: "/images/portfolio/movie1.jpg",
+    videoUrl: "/videos/movie1.mp4",
+  },
 ]
+
+export default portfolio
 

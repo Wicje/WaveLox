@@ -1,31 +1,148 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import '../lib/animation.css';
 
-:root{
-  --accent-red: #DC2626;
-  --bg: #000;
-  --muted: #111827;
+:root {
+  --color-bg: #000;
+  --color-fg: #fff;
+  --color-accent: #dc2626;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-lg: 20px;
+  --radius-sm: 8px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html,body,#__next{height:100%}
+html, body, #__next {
+  height: 100%;
+}
+
 body {
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
-  color: #fff;
-  -webkit-font-smoothing:antialiased;
+  color: var(--white);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-.hero-video { width:100%; height:100%; object-fit:cover; }
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
 
-/* utility container */
-.container { max-width:1200px; margin:0 auto; padding:0 20px; }
+p {
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+}
 
-/* fancy shadows */
-.shadow-glow-red { box-shadow: 0 10px 40px rgba(220,38,38,0.12); }
-.shadow-glow-white { box-shadow: 0 10px 40px rgba(255,255,255,0.06); }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0 !important; transition-duration: 0 !important; }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.glass {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+}
+
+
+/* Sections */
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: var(--accent-red);
+  text-align: center;
+}
+
+.container {
+  padding: 80px 20px;
+}
+
+/* Featured */
+.featured-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.featured-item { background: #111; border-radius: 12px; overflow: hidden; }
+.featured-img { width: 100%; display: block; }
+.featured-info { padding: 16px; }
+
+/* Services */
+.services-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.service-card {
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  width: 280px;
+  text-align: center;
+}
+.service-icon { width: 40px; margin-bottom: 10px; }
+
+/* Updates */
+.updates-list { display: grid; gap: 20px; }
+.update-item { background: #111; padding: 16px; border-radius: 12px; }
+
+/* Behind the Scenes */
+.behind-grid { display: flex; gap: 20px; justify-content: center; }
+.behind-grid img { width: 30%; border-radius: 12px; }
+
+/* Testimonials */
+.testimonials-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.testimonial-card {
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Contact */
+.contact-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+.contact-btn {
+  background: var(--accent-red);
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s;
+}
+.contact-btn:hover { background: #a31313; }
+.contact-btn img { width: 20px; }
+
+
+.shadow-glow-red {
+  box-shadow: 0 10px 40px rgba(220, 38, 38, 0.3);
+}
+
+.shadow-glow-white {
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2);
 }
 
