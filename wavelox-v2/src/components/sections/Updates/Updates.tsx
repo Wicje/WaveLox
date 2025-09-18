@@ -1,24 +1,20 @@
-import React from 'react'
 import { updates } from '../../../data/updates'
 
 export default function Updates() {
   return (
-    <section id="updates" className="py-12 bg-[#060606]">
-      <div className="container">
-        <h2 className="text-3xl font-extrabold mb-6">Updates & Trailers</h2>
-        <div className="space-y-4">
-          {updates.map(u => (
-            <div key={u.id} className="p-4 rounded-lg bg-gradient-to-r from-black/50 to-black/30">
-              <div className="flex justify-between items-center">
-                <div>
-                  <div className="font-semibold">{u.title}</div>
-                  <div className="text-sm text-gray-400">{u.type} • {u.date}</div>
-                </div>
-                <a className="text-primary-red font-bold" href={u.link}>Watch</a>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section id="updates" className="updates container slide-in-right">
+      <h2 className="section-title">Latest Updates</h2>
+      <div className="updates-list">
+        {updates.map((u, i) => (
+          <div key={i} className="update-item fade-in">
+            <h3>{u.title}</h3>
+            <p>{u.date}</p>
+            <p>{u.description}</p>
+            {u.countdown && (
+              <div className="countdown">{u.countdown}</div>
+            )}
+          </div>
+        ))}
       </div>
     </section>
   )

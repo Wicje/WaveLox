@@ -1,0 +1,53 @@
+/* src/lib/animations.css
+   All keyframes + small helper animation classes
+*/
+
+:root{
+  --ease-smooth: cubic-bezier(.2,.9,.2,1);
+}
+
+/* Keyframes */
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+@keyframes slideInUp { from { transform:translateY(28px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+@keyframes slideInDown { from { transform:translateY(-28px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+@keyframes slideInLeft { from { transform:translateX(-28px); opacity:0 } to { transform:translateX(0); opacity:1 } }
+@keyframes slideInRight { from { transform:translateX(28px); opacity:0 } to { transform:translateX(0); opacity:1 } }
+@keyframes zoomIn { from { transform:scale(.96); opacity:0 } to { transform:scale(1); opacity:1 } }
+@keyframes floaty { 0% { transform: translateY(0px)} 50% { transform: translateY(-6px)} 100% { transform: translateY(0px)} }
+
+/* Animation utility classes (apply 'visible' to trigger) */
+.fade { opacity:0; transform: translateY(6px); transition: opacity .6s var(--ease-smooth), transform .6s var(--ease-smooth) }
+.fade.visible { opacity:1; transform: translateY(0) }
+
+.slide-up { opacity:0; transform: translateY(28px); transition: opacity .7s var(--ease-smooth), transform .7s var(--ease-smooth) }
+.slide-up.visible { opacity:1; transform: translateY(0) }
+
+.slide-left { opacity:0; transform: translateX(-28px); transition: opacity .7s var(--ease-smooth), transform .7s var(--ease-smooth) }
+.slide-left.visible { opacity:1; transform: translateX(0) }
+
+.slide-right { opacity:0; transform: translateX(28px); transition: opacity .7s var(--ease-smooth), transform .7s var(--ease-smooth) }
+.slide-right.visible { opacity:1; transform: translateX(0) }
+
+.pop { opacity:0; transform:scale(.98); transition: opacity .45s var(--ease-smooth), transform .45s var(--ease-smooth) }
+.pop.visible { opacity:1; transform:scale(1) }
+
+.zoom { opacity:0; transform:scale(.96); transition: opacity .6s var(--ease-smooth), transform .6s var(--ease-smooth) }
+.zoom.visible { opacity:1; transform:scale(1) }
+
+/* subtle infinite float - for hero micro-elements */
+.floaty { animation: floaty 4.6s ease-in-out infinite; }
+
+/* stagger helper (use inline style or JS to add --delay) */
+.stagger { opacity:0; transform: translateY(18px); transition: opacity .6s var(--ease-smooth) var(--delay,0s), transform .6s var(--ease-smooth) var(--delay,0s) }
+.stagger.visible { opacity:1; transform: translateY(0) }
+
+/* for price reveal: sliding number */
+.reveal-clip { overflow:hidden; height:46px; display:inline-block; vertical-align:middle }
+.reveal-clip > .reveal-num { display:inline-block; transform: translateY(100%); transition: transform .48s var(--ease-smooth) }
+.reveal-clip.visible > .reveal-num { transform: translateY(0) }
+
+/* reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+

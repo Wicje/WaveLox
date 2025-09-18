@@ -1,26 +1,21 @@
-import React from 'react'
-import { portfolio } from '../../../data/portfolio'
-import AnimatedSection from '../../ui/AnimatedSection/AnimatedSection'
+import portfolio from '../../../data/portfolio';
 
 export default function Featured() {
-  const featured = portfolio.slice(0, 3)
   return (
-    <AnimatedSection className="py-16" >
-      <div className="container">
-        <h2 id="featured" className="text-3xl font-extrabold mb-6">Featured Work</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {featured.map(item => (
-            <div key={item.id} className="relative rounded-xl overflow-hidden">
-              <img src={item.poster} alt={item.title} className="w-full h-64 object-cover" />
-              <div className="p-4 bg-gradient-to-t from-black/70 to-transparent absolute bottom-0 w-full">
-                <div className="text-lg font-bold">{item.title}</div>
-                <div className="text-sm text-gray-300">{item.subtitle}</div>
-              </div>
+    <section id="featured" className="featured container fade-in">
+      <h2 className="section-title">Featured Projects</h2>
+      <div className="featured-grid">
+        {portfolio.map((item, i) => (
+          <div key={i} className="featured-item zoom-in">
+            <img src={item.image} alt={item.title} className="featured-img" />
+            <div className="featured-info">
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-    </AnimatedSection>
+    </section>
   )
 }
 

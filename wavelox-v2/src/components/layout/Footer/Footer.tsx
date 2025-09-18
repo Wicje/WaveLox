@@ -1,18 +1,13 @@
-import SocialLinks from './SocialLinks'
-import FooterLinks from './FooterLinks'
-import React from 'react'
-
 export default function Footer() {
   return (
-    <footer className="footer-hero">
-      <div className="container footer-inner grid grid-cols-3 gap-6 items-center">
-        <div className="footer-socials">
-          <SocialLinks />
-        </div>
-        <div className="col-span-2 text-center">
-          <h1 className="footer-brand">Wavelox</h1>
-          <div className="footer-sub">Cinematic production & directing — craft that moves audiences</div>
-          <FooterLinks />
+    <footer className="footer">
+      <div className="container">
+        <h1 className="footer-logo">WAVELOX</h1>
+        <div className="socials">
+          <a href="#"><img src="/icons/social/instagram.svg" alt="Instagram" /></a>
+          <a href="#"><img src="/icons/social/facebook.svg" alt="Facebook" /></a>
+          <a href="#"><img src="/icons/social/twitter.svg" alt="Twitter" /></a>
+          <a href="#"><img src="/icons/social/linkedin.svg" alt="LinkedIn" /></a>
         </div>
       </div>
     </footer>
