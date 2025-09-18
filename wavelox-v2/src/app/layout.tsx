@@ -2,6 +2,7 @@ import './globals.css'
 import '../lib/animation.css'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
+import ClientInit from '../components/ClientInit'
 
 export const metadata = {
   title: 'Wavelox Cinematography',
@@ -13,8 +14,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <Header />
-        <main>{children}</main>
+        <main>
+                    {children}
+        </main>
         <Footer />
+<ClientInit/>
+
       </body>
     </html>
   )
