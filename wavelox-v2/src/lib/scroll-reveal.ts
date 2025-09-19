@@ -1,4 +1,4 @@
-// src/lib/scroll-reveal.ts
+/* src/lib/scroll-reveal.ts
 export function initScrollReveal() {
   if (typeof window === 'undefined') return;
 
@@ -24,5 +24,5 @@ export function initScrollReveal() {
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => {
     observer.observe(el);
   });
-}
+}*/
 

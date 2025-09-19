@@ -1,8 +1,7 @@
 export default function Loading() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-gray-400">Loading Wavelox...</div>
+    <div className="flex justify-center items-center h-screen">
+      <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-red-500"></div>
     </div>
-  )
+  );
 }
-

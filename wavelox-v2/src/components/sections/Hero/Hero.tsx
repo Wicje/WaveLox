@@ -1,20 +1,29 @@
-export default function Hero() {
+'use client';
+import React from 'react';
+import OptimizedImage from '@/components/ui/Image/OptimizedImage';
+import Button from '@/components/ui/Button/Button';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+
+const Hero: React.FC = () => {
+  const titleRef = useScrollAnimation('slide-in-up');
+  const buttonRef = useScrollAnimation('fade-in');
+
   return (
-    <section id="hero" className="hero">
-      <video autoPlay muted loop playsInline className="hero-video">
-        <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
-      <div className="hero-overlay">
-        <h1 className="hero-title zoom-in">Wavelox Cinematic Experience</h1>
-        <p className="hero-tagline fade-in">Crafting immersive stories that move the world</p>
-        <button className="cta-btn slide-in-up">Explore More</button>
+    <section className="hero relative overflow-hidden">
+      <div className="container relative z-10">
+        <h1 ref={titleRef} className="text-5xl md:text-7xl font-bold mb-8 fade-in">
+          Studioform
+        </h1>
+        <p className="text-xl mb-8 opacity-90">Crafting Cinematic Experiences for Enterprise Brands</p>
+        <Button ref={buttonRef} className="text-2xl px-8 py-4">Create Now</Button>
       </div>
-      <div className="hero-floating">
-        <img src="/images/hero/shot1.jpg" alt="Scene" className="zoom-in" />
-        <img src="/images/hero/shot2.jpg" alt="Scene" className="zoom-in" />
-        <img src="/images/hero/shot3.jpg" alt="Scene" className="zoom-in" />
+      <div className="overlay-images">
+        <OptimizedImage src="/images/hero/overlay1-movie-still1.jpg" alt="Movie Still 1" width={150} height={200} className="overlay-image zoom-in" />
+        <OptimizedImage src="/images/hero/overlay2-movie-still2.jpg" alt="Movie Still 2" width={150} height={200} className="overlay-image zoom-in" />
+        <OptimizedImage src="/images/hero/overlay3-movie-still3.jpg" alt="Movie Still 3" width={150} height={200} className="overlay-image zoom-in" />
       </div>
     </section>
-  )
-}
+  );
+};
 
+export default Hero;

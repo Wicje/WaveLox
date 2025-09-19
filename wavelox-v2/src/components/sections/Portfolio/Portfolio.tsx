@@ -1,20 +1,15 @@
-import React from 'react'
-import { portfolio } from '../../../data/portfolio'
+import React from 'react';
+import PortfolioGrid from './PortfolioGrid';
 
-export default function Portfolio() {
+const Portfolio: React.FC = () => {
   return (
-    <section id="gallery" className="py-16 bg-[#050505]">
+    <section id="portfolio" className="bg-yellow-900 py-20">
       <div className="container">
-        <h2 className="text-3xl font-extrabold mb-6">Portfolio</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {portfolio.map(p => (
-            <div key={p.id} className="rounded-lg overflow-hidden hover:scale-105 transform transition">
-              <img src={p.poster} alt={p.title} className="w-full h-56 object-cover" />
-            </div>
-          ))}
-        </div>
+        <h2 className="text-4xl font-bold text-center mb-12 slide-in-up">Our Work</h2>
+        <PortfolioGrid />
       </div>
     </section>
-  )
-}
+  );
+};
 
+export default Portfolio;

@@ -1,8 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react';
 
-export function useTheme() {
+export const useColorTheme = () => {
+  const [theme, setTheme] = useState('dark');
+
   useEffect(() => {
-    document.documentElement.style.setProperty('--accent-red', '#DC2626')
-  }, [])
-}
+    // Detect system preference or localStorage
+    const saved = localStorage.getItem('theme');
+    if (saved) setTheme(saved);
+  }, []);
 
+  const toggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    document.documentElement.setAttribute('data-theme', newTheme);
+  };
+
+  return { theme, toggleTheme };
+};

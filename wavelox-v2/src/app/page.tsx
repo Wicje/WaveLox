@@ -1,22 +1,21 @@
-import Hero from '../components/sections/Hero'
-import Featured from '../components/sections/Featured'
-import Services from '../components/sections/Services'
-import Updates from '../components/sections/Updates'
-import Bts from '../components/sections/Bts'
-import Testimonials from '../components/sections/Testimonial'
-import Contact from '../components/sections/Contact'
+import Hero from '@/components/sections/Hero';
+import Portfolio from '@/components/sections/Portfolio';
+import About from '@/components/sections/About';
+import Services from '@/components/sections/Services';
+import Updates from '@/components/sections/Updates';
+import Testimonials from '@/components/sections/Testimonials';
+import Contact from '@/components/sections/Contact';
 
-export default function Page() {
+export default function Home() {
   return (
     <>
       <Hero />
-      <Featured />
+      <Portfolio />
+      <About />
       <Services />
       <Updates />
-      <Bts />
       <Testimonials />
       <Contact />
     </>
-  )
+  );
 }
-

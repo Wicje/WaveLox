@@ -1,16 +1,21 @@
-export default function Footer() {
+import React from 'react';
+import SocialLinks from './SocialLinks';
+import FooterLinks from './FooterLinks';
+
+const Footer: React.FC = () => {
   return (
-    <footer className="footer">
-      <div className="container">
-        <h1 className="footer-logo">WAVELOX</h1>
-        <div className="socials">
-          <a href="#"><img src="/icons/social/instagram.svg" alt="Instagram" /></a>
-          <a href="#"><img src="/icons/social/facebook.svg" alt="Facebook" /></a>
-          <a href="#"><img src="/icons/social/twitter.svg" alt="Twitter" /></a>
-          <a href="#"><img src="/icons/social/linkedin.svg" alt="LinkedIn" /></a>
+    <footer className="bg-black py-12">
+      <div className="container grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="text-white">
+          <h3 className="text-xl font-bold mb-4">Let’s work together.</h3>
+          <p className="mb-4">Get in touch to start your project.</p>
+          <button className="text-white border border-white px-4 py-2 rounded">→</button>
         </div>
+        <FooterLinks />
+        <SocialLinks />
       </div>
     </footer>
-  )
-}
+  );
+};
 
+export default Footer;

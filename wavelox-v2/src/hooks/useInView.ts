@@ -1,15 +1,19 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react';
+import { useInView as useIntersectionInView } from 'react-intersection-observer';
 
-export function useParallax(selector = '.parallax', speed = 0.3) {
+export const useInView = () => {
+  const { ref, inView } = useIntersectionInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  const [isVisible, setIsVisible] = useState(false);
+
   useEffect(() => {
-    const handler = () => {
-      document.querySelectorAll(selector).forEach((el: any) => {
-        const s = window.scrollY
-        el.style.transform = `translateY(${s * speed}px)`
-      })
+    if (inView) {
+      setIsVisible(true);
     }
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
-  }, [selector, speed])
-}
+  }, [inView]);
 
+  return { ref, isVisible };
+};
