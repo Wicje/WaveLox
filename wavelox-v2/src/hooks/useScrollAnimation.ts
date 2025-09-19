@@ -1,16 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react';
+import { useInView } from './useInView';
 
-export default function useInView(selector = '.in-view') {
-  const [active, setActive] = useState(false)
+export const useScrollAnimation = (animationClass: string) => {
+  const ref = useRef<HTMLElement>(null);
+  const { isVisible } = useInView();
+
   useEffect(() => {
-    const el = document.querySelector(selector)
-    if (!el) return
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => e.isIntersecting && setActive(true))
-    }, { threshold: 0.2 })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [selector])
-  return active
-}
+    if (isVisible && ref.current) {
+      ref.current.classList.add(animationClass);
+    }
+  }, [isVisible, animationClass]);
 
+  return ref;
+};

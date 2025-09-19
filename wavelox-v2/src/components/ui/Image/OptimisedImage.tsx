@@ -1,7 +1,25 @@
-import Image from 'next/image'
-import React from 'react'
+import Image from 'next/image';
+import React from 'react';
 
-export default function OptimizedImage({ src, alt, className = '', ...props }: any) {
-  return <Image src={src} alt={alt} className={className} {...props} />
+interface OptimizedImageProps {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
 }
 
+const OptimizedImage: React.FC<OptimizedImageProps> = ({ src, alt, width, height, className = '' }) => {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      className={`object-cover rounded-lg hover-zoom ${className}`}
+      priority={src.includes('hero')}
+    />
+  );
+};
+
+export default OptimizedImage;

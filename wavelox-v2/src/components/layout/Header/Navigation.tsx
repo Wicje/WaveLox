@@ -1,16 +1,25 @@
-import React from 'react'
+'use client';
+import React, { useState } from 'react';
+import Link from 'next/link';
 
-export default function Navigation() {
+const Navigation: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <nav>
-      <ul className="flex gap-6 items-center text-sm">
-        <li><a href="#hero" className="hover:text-primary-red">Home</a></li>
-        <li><a href="#gallery" className="hover:text-primary-red">Gallery</a></li>
-        <li><a href="#featured" className="hover:text-primary-red">Featured</a></li>
-        <li><a href="#updates" className="hover:text-primary-red">Updates</a></li>
-        <li><a href="#contact" className="hover:text-primary-red">Contact</a></li>
-      </ul>
+    <nav className="flex items-center space-x-6">
+      <Link href="/" className="text-white hover:text-red-500 transition-colors">Work</Link>
+      <Link href="/about" className="text-white hover:text-red-500 transition-colors">Index</Link>
+      <Link href="/about" className="text-white hover:text-red-500 transition-colors">About</Link>
+      <Link href="/blog" className="text-white hover:text-red-500 transition-colors">Blog</Link>
+      <Link href="/contact" className="text-white hover:text-red-500 transition-colors">Contact</Link>
+      <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-white">Menu</button>
+      {isOpen && (
+        <div className="absolute top-16 right-0 bg-black p-4 md:hidden">
+          {/* Mobile menu items */}
+        </div>
+      )}
     </nav>
-  )
-}
+  );
+};
 
+export default Navigation;

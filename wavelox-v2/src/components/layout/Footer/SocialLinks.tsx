@@ -1,12 +1,16 @@
-import React from 'react'
+import React from 'react';
 
-export default function SocialLinks() {
+const SocialLinks: React.FC = () => {
   return (
-    <div className="flex flex-col gap-3">
-      <a href="#" className="w-10 h-10 rounded-md bg-white/5 grid place-items-center">IG</a>
-      <a href="#" className="w-10 h-10 rounded-md bg-white/5 grid place-items-center">YT</a>
-      <a href="#" className="w-10 h-10 rounded-md bg-white/5 grid place-items-center">TT</a>
+    <div className="text-white">
+      <h4 className="font-bold mb-4">Social</h4>
+      <div className="flex space-x-4">
+        <img src="/icons/social/twitter.svg" alt="Twitter" width={24} height={24} />
+        <img src="/icons/social/instagram.svg" alt="Instagram" width={24} height={24} />
+        <img src="/icons/social/linkedin.svg" alt="LinkedIn" width={24} height={24} />
+      </div>
     </div>
-  )
-}
+  );
+};
 
+export default SocialLinks;

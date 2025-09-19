@@ -1,14 +1,16 @@
-import Navigation from './Navigation'
-import React from 'react'
+'use client';
+import React from 'react';
+import Navigation from './Navigation';
 
-export default function Header() {
+const Header: React.FC = () => {
   return (
-    <header className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[min(1100px,94%)] rounded-2xl bg-gradient-to-b from-black/60 to-black/40 p-3 shadow-lg backdrop-blur">
-      <div className="flex items-center justify-between">
-        <div className="text-xl font-extrabold text-primary-red">Wavelox</div>
+    <header className="fixed top-0 w-full bg-black bg-opacity-90 z-40">
+      <div className="container flex justify-between items-center py-4">
+        <div className="text-white text-2xl font-bold">Studioform®</div>
         <Navigation />
       </div>
     </header>
-  )
-}
+  );
+};
 
+export default Header;

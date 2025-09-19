@@ -1,6 +1,16 @@
-export const services = [
-  { id: 's1', title: 'Film Production', desc: 'End-to-end production: pre, principal, post.' },
-  { id: 's2', title: 'Cinematography', desc: 'High-end cameras, lenses and lighting.' },
-  { id: 's3', title: 'Post Production', desc: 'Editing, colour, VFX and sound design.' }
-]
+export interface ServiceType {
+  id: number;
+  title: string;
+  description: string;
+  price: number;
+}
 
+export const servicesData: ServiceType[] = [
+  {
+    id: 1,
+    title: 'Landing Page',
+    description: 'Get a high quality landing page for your product.',
+    price: 1999,
+  },
+  // Add more services
+];

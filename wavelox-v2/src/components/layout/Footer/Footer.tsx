@@ -1,21 +1,21 @@
-import SocialLinks from './SocialLinks'
-import FooterLinks from './FooterLinks'
-import React from 'react'
+import React from 'react';
+import SocialLinks from './SocialLinks';
+import FooterLinks from './FooterLinks';
 
-export default function Footer() {
+const Footer: React.FC = () => {
   return (
-    <footer className="footer-hero">
-      <div className="container footer-inner grid grid-cols-3 gap-6 items-center">
-        <div className="footer-socials">
-          <SocialLinks />
+    <footer className="bg-black py-12">
+      <div className="container grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="text-white">
+          <h3 className="text-xl font-bold mb-4">Let’s work together.</h3>
+          <p className="mb-4">Get in touch to start your project.</p>
+          <button className="text-white border border-white px-4 py-2 rounded">→</button>
         </div>
-        <div className="col-span-2 text-center">
-          <h1 className="footer-brand">Wavelox</h1>
-          <div className="footer-sub">Cinematic production & directing — craft that moves audiences</div>
-          <FooterLinks />
-        </div>
+        <FooterLinks />
+        <SocialLinks />
       </div>
     </footer>
-  )
-}
+  );
+};
 
+export default Footer;

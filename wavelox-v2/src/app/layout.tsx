@@ -1,22 +1,28 @@
-import './globals.css'
-import Header from '../components/layout/Header/Header'
-import Footer from '../components/layout/Footer/Footer'
-import React from 'react'
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import Header from '@/components/layout/Header/Header';
+import Footer from '@/components/layout/Footer/Footer';
 
-export const metadata = {
-  title: 'Wavelox — Cinematography',
-  description: 'Cinematic production, directing, and post production'
-}
+const inter = Inter({ subsets: ['latin'] });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const metadata: Metadata = {
+  title: 'Studioform - Cinematic Branding & Web Design',
+  description: 'Elevate your brand with cinematic experiences.',
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
-      <body>
+      <body className={inter.className}>
         <Header />
-        <main>{children}</main>
+        {children}
         <Footer />
       </body>
     </html>
-  )
+  );
 }
-

@@ -1,29 +1,23 @@
-import React from 'react'
+import React from 'react';
 
-type Props = {
-  children: React.ReactNode
-  href?: string
-  onClick?: (e?: any) => void
-  variant?: 'primary' | 'secondary'
+interface ButtonProps {
+  children: React.ReactNode;
+  onClick?: () => void;
+  variant?: 'primary' | 'secondary';
+  className?: string;
 }
 
-export default function Button({ children, href, onClick, variant = 'primary' }: Props) {
-  const base = 'px-6 py-3 rounded-full font-bold inline-block shadow-md'
-  const style =
-    variant === 'primary'
-      ? 'bg-gradient-to-r from-primary-red to-[#e77aa0] text-black'
-      : 'bg-transparent border border-white/10 text-white'
-  if (href) {
-    return (
-      <a className={`${base} ${style}`} href={href}>
-        {children}
-      </a>
-    )
-  }
+const Button: React.FC<ButtonProps> = ({ children, onClick, variant = 'primary', className = '' }) => {
+  const baseClasses = 'px-6 py-3 rounded-lg font-semibold transition-colors duration-300 hover-zoom';
+  const variantClasses = variant === 'primary' 
+    ? 'bg-red-500 text-white hover:bg-red-600' 
+    : 'bg-white text-black hover:bg-gray-100';
+
   return (
-    <button className={`${base} ${style}`} onClick={onClick}>
+    <button onClick={onClick} className={`${baseClasses} ${variantClasses} ${className}`}>
       {children}
     </button>
-  )
-}
+  );
+};
 
+export default Button;

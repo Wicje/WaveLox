@@ -1,6 +1,22 @@
-export const portfolio = [
-  { id: 'p1', title: 'Project One', subtitle: 'Short Film', poster: '/images/portfolio/p1.jpg' },
-  { id: 'p2', title: 'Project Two', subtitle: 'Commercial', poster: '/images/portfolio/p2.jpg' },
-  { id: 'p3', title: 'Project Three', subtitle: 'Music Video', poster: '/images/portfolio/p3.jpg' }
-]
+import { PortfolioItemType } from '@/types/portfolio';
 
+export const portfolioData: PortfolioItemType[] = [
+  {
+    id: 1,
+    title: 'Project Echo',
+    description: 'Branding, Web Design',
+    image: '/images/portfolio/project-echo.jpg',
+  },
+  {
+    id: 2,
+    title: 'Studio Atlas',
+    description: 'Art & Design Direction',
+    image: '/images/portfolio/studio-atlas.jpg',
+  },
+  {
+    id: 3,
+    title: 'Linear Identity',
+    description: 'Branding, Web Design',
+    image: '/images/portfolio/linear-identity.jpg',
+  },
+];

@@ -1,3 +1,2 @@
-export const CONTACT_PHONE = '+2349135536900'
-export const WHATSAPP = `https://wa.me/2349135536900`
-
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+export const API_ENDPOINT = process.env.NEXT_PUBLIC_API_ENDPOINT || '';
